@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - SMAN 1 Sembalun</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="siswa.css">
+    <style>
+        .avatar-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 1rem;
+        }
+        .avatar-edit-btn {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            background: #EF6C00;
+            color: white;
+            border: 2px solid white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .avatar-edit-btn:hover {
+            background: #E65100;
+            transform: scale(1.1);
+        }
+        .btn-orange {
+            background-color: #EF6C00;
+            color: white;
+            border: none;
+        }
+        .btn-orange:hover {
+            background-color: #E65100;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="d-flex min-vh-100">
+        <div class="sidebar text-white p-3 d-flex flex-column justify-content-between bg-dark">
+            <div>
+                <div class="d-flex align-items-center gap-3 mb-4 px-2 pt-2">
+                    <div class="brand-logo-container bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center" style="width:50px; height:50px; overflow:hidden; flex-shrink:0;">
+                        <img src="../img/logo.png" alt="Logo SMAN 1 Sembalun" class="img-fluid" style="width:42px; height:42px; object-fit:contain;">
+                    </div>
+                    <div>
+                        <h6 class="fw-bold m-0 tracking-wider text-white">SMAN 1 SEMBALUN</h6>
+                        <small class="text-white-50 fw-semibold text-uppercase" style="font-size: 0.68rem; letter-spacing: 0.5px;">Portal Siswa</small>
+                    </div>
+                </div>
+
+                <nav class="nav flex-column gap-1">
+                    <a href="index.html" class="nav-link text-white-50 rounded px-3 py-2 d-flex align-items-center gap-3"><i class="bi bi-house-door-fill fs-5"></i> Dashboard</a>
+                    <a href="scan-qr.html" class="nav-link text-white-50 rounded px-3 py-2 d-flex align-items-center gap-3"><i class="bi bi-qr-code-scan fs-5"></i> Scan Absen</a>
+                    <a href="riwayat.html" class="nav-link text-white-50 rounded px-3 py-2 d-flex align-items-center gap-3"><i class="bi bi-clock-history fs-5"></i> Riwayat Absensi</a>
+                    <a href="profil.html" class="nav-link active rounded px-3 py-2 fw-medium d-flex align-items-center gap-3"><i class="bi bi-person-circle fs-5"></i> Profil Saya</a>
+                    <a href="../login.html" class="nav-link text-danger rounded px-3 py-2 d-flex align-items-center gap-3 mt-2"><i class="bi bi-box-arrow-right fs-5"></i> Logout</a>
+                </nav>
+            </div>
+
+            <div class="profile-card rounded-4 p-3 d-flex align-items-center gap-3 mt-4 border border-white border-opacity-10">
+                <div class="position-relative">
+                    <img id="avatar-sidebar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&h=80&q=80" alt="Siswa Avatar" class="rounded-circle border border-2 border-white border-opacity-25" style="width: 46px; height: 46px; object-fit: cover;">
+                    <span class="position-absolute bottom-0 end-0 bg-success border border-2 border-dark rounded-circle p-1"></span>
+                </div>
+                <div class="overflow-hidden">
+                    <h6 class="fw-bold m-0 text-truncate text-white small nama-siswa-tampil">Abdul Malik</h6>
+                    <small class="text-white-50 text-truncate d-block kelas-siswa-tampil" style="font-size: 0.72rem;">Kelas X.1</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-grow-1 p-4 p-md-5 bg-light">
+            <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary border-opacity-10">
+                <div>
+                    <h1 class="h3 fw-bold text-dark m-0">Profil Saya</h1>
+                    <p class="text-muted small m-0">Data akun, ubah nama, foto, dan pengaturan keamanan.</p>
+                </div>
+            </header>
+
+            <div class="row g-4">
+                <div class="col-12 col-md-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center mb-4">
+                        <div class="avatar-wrapper">
+                            <img id="avatar-main" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=80" alt="Foto Siswa" class="rounded-circle border border-3 img-fluid w-100 h-100" style="object-fit: cover; border-color:#EF6C00 !important;">
+                            <label for="input-avatar" class="avatar-edit-btn" title="Ubah Foto Profil">
+                                <i class="bi bi-camera-fill small"></i>
+                            </label>
+                            <input type="file" id="input-avatar" class="d-none" accept="image/*">
+                        </div>
+
+                        <h5 class="fw-bold text-dark mb-1 nama-siswa-tampil">Abdul Malik</h5>
+                        <p class="text-muted small mb-4">Siswa <span class="kelas-siswa-tampil-simple">Kelas X.1</span></p>
+                        
+                        <ul class="list-unstyled text-start small text-secondary mb-0 border-top pt-3">
+                            <li class="mb-2"><i class="bi bi-card-heading me-2" style="color:#EF6C00;"></i>NIS: X1-02</li>
+                            <li class="mb-2"><i class="bi bi-mortarboard me-2" style="color:#EF6C00;"></i>Kelas: X.1</li>
+                            <li class="mb-2"><i class="bi bi-envelope me-2" style="color:#EF6C00;"></i>abdulmalik.x1@sman1sembalun.sch.id</li>
+                        </ul>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-person-gear me-2" style="color:#EF6C00;"></i>Ubah Nama</h5>
+                        <div class="mb-3 text-start">
+                            <label class="form-label small text-muted">Nama Lengkap Siswa</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white text-muted"><i class="bi bi-person"></i></span>
+                                <input type="text" id="input-nama-siswa" class="form-control" value="Abdul Malik" placeholder="Masukkan nama lengkap">
+                            </div>
+                        </div>
+                        <button type="button" id="btn-simpan-nama" class="btn btn-orange w-100 py-2 fw-semibold">
+                            <i class="bi bi-save me-2"></i>Simpan Nama
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-7">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-shield-lock me-2 text-danger"></i>Ganti Kata Sandi</h5>
+                        <form id="form-ganti-password-siswa">
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Kata Sandi Lama</label>
+                                <input type="password" class="form-control" placeholder="••••••••" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Kata Sandi Baru</label>
+                                <input type="password" class="form-control" placeholder="Masukkan password baru" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Konfirmasi Kata Sandi Baru</label>
+                                <input type="password" class="form-control" placeholder="Ulangi password baru" required>
+                            </div>
+                            <button type="submit" class="btn btn-orange w-100 py-2 fw-semibold">
+                                <i class="bi bi-check-circle me-2"></i>Perbarui Password
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="siswa.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const savedName = localStorage.getItem('siswa_nama');
+            if (savedName) {
+                document.getElementById('input-nama-siswa').value = savedName;
+            }
+            const savedAvatar = localStorage.getItem('siswa_avatar');
+            if (savedAvatar) {
+                document.getElementById('avatar-main').src = savedAvatar;
+            }
+        });
+
+        document.getElementById('input-avatar').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 1.5 * 1024 * 1024) { 
+                    alert('Ukuran foto terlalu besar. Maksimal 1.5MB.');
+                    this.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Image = e.target.result;
+                    localStorage.setItem('siswa_avatar', base64Image);
+                    if (typeof isiProfilSidebarSiswa === "function") isiProfilSidebarSiswa();
+                    document.getElementById('avatar-main').src = base64Image;
+                    alert('Foto profil berhasil disimpan secara permanen!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('btn-simpan-nama').addEventListener('click', function() {
+            const namaBaru = document.getElementById('input-nama-siswa').value.trim();
+            if (namaBaru === "") {
+                alert("Nama tidak boleh kosong!");
+                return;
+            }
+            localStorage.setItem('siswa_nama', namaBaru);
+            if (typeof isiProfilSidebarSiswa === "function") isiProfilSidebarSiswa();
+            alert("Nama berhasil disimpan secara permanen!");
+        });
+
+        document.getElementById("form-ganti-password-siswa").addEventListener("submit", (e) => {
+            e.preventDefault();
+            alert("Password berhasil diperbarui (simulasi local).");
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

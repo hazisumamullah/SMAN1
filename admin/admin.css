@@ -1,0 +1,78 @@
+/* admin.css */
+
+/* Penyelarasan Tema Warna Berdasarkan login.css dan Gambar Upload */
+body {
+    background-color: #eef5ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sidebar Styling Premium Sesuai Gambar */
+.sidebar {
+    width: 290px;
+    background: #002d62 !important; /* Warna Deep Blue/Navy Instansi Khas Gambar */
+    box-shadow: 4px 0 15px rgba(10, 61, 145, 0.15);
+    z-index: 10;
+}
+
+.brand-logo-container {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+/* Navigasi Link Menu */
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.92rem;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Efek Menu Aktif / Terpilih Persis Seperti Item Dashboard di Gambar */
+.sidebar .nav-link.active {
+    background-color: #1565C0 !important; /* Royal Blue */
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(21, 101, 192, 0.3);
+}
+
+/* Efek Hover Menu Biasa */
+.sidebar .nav-link:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff !important;
+}
+
+/* Hover khusus logout */
+.sidebar .nav-link.text-danger-hover:hover {
+    background-color: rgba(220, 53, 69, 0.15);
+    color: #dc3545 !important;
+}
+
+/* Widget Profil Bagian Bawah */
+.profile-card {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Tampilan Halaman Utama */
+.main-content {
+    background-color: #eef5ff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #eef5ff;
+}
+::-webkit-scrollbar-thumb {
+    background: #bcccdf;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #1565C0;
+}
+
+/* Utilitas */
+.fs-7 { font-size: 0.75rem; }
+.tracking-wider { letter-spacing: 0.05em; }

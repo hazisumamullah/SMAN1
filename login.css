@@ -1,0 +1,166 @@
+/* ===========================
+   LOGIN PAGE
+=========================== */
+
+body{
+    margin:0;
+    padding:0;
+    background:#eef5ff;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-box{
+    min-height:100vh;
+}
+
+/* ===========================
+   PANEL KIRI
+=========================== */
+
+.brand-panel{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    background:
+        linear-gradient(rgba(10,61,145,.78), rgba(21,101,192,.85)),
+        url("img/sma.jpg") center center/cover no-repeat;
+}
+
+.brand-panel::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.15);
+}
+
+.brand-panel>*{
+    position:relative;
+    z-index:2;
+}
+
+.brand-panel h1{
+    font-size:2rem;
+    font-weight:700;
+}
+
+.brand-panel h2{
+    font-size:2.5rem;
+    font-weight:800;
+    color:#8fd3ff;
+    letter-spacing:1px;
+    text-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+
+.brand-panel h3{
+    color:#ffffff;
+}
+
+.brand-panel p{
+    color:#f8fbff;
+    border-top:1px solid rgba(255,255,255,.3);
+    padding-top:12px;
+}
+
+/* ===========================
+   LOGO
+=========================== */
+
+.logo-circle{
+    width:220px;
+    height:220px;
+    background:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.logo-img{
+    width:160px;
+    height:160px;
+    object-fit:contain;
+}
+
+.logo-mobile{
+    width:90px;
+    height:90px;
+    object-fit:contain;
+}
+
+/* ===========================
+   FORM LOGIN
+=========================== */
+
+.style-form{
+    max-width:460px;
+}
+
+.form-control{
+    height:48px;
+}
+
+.form-control:focus{
+    border-color:#1565C0;
+    box-shadow:0 0 0 .25rem rgba(21,101,192,.2);
+}
+
+.input-group-text{
+    background:#eef5ff;
+    color:#1565C0;
+}
+
+/* ===========================
+   ROLE
+=========================== */
+
+.role-box{
+    border:1px solid #d6e6ff;
+    cursor:pointer;
+    transition:.3s;
+    user-select:none;
+}
+
+.role-box:hover{
+    transform:translateY(-2px);
+    border-color:#1565C0;
+    background:#eef5ff;
+}
+
+.active-role{
+    background:#e3f2fd !important;
+    border:2px solid #1565C0;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.login-btn{
+    background:linear-gradient(135deg,#1565C0,#0A3D91);
+    border:none;
+    height:50px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    background:linear-gradient(135deg,#0A3D91,#082b6d);
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(21,101,192,.35);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:768px){
+
+    .brand-panel{
+        display:none !important;
+    }
+
+    .style-form{
+        padding:30px 20px !important;
+    }
+}
